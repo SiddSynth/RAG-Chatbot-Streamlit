@@ -1,29 +1,15 @@
-# 🤖 Chat with Your Data (RAG Application)
+# Chat with Your Data
 
-A full-stack **Retrieval-Augmented Generation (RAG)** application built using Python. This project allows users to chat with their custom text data (e.g., notes, articles, or documentation) instead of relying solely on general AI knowledge.
+A Streamlit prototype that retrieves passages from a local text file with Chroma and FastEmbed, then asks a Hugging Face hosted Qwen model to answer using that context.
 
-## 🚀 Features
-- **Custom Data Ingestion:** Loads text data from a local file (`facts.txt`).
-- **Vector Search:** Uses **ChromaDB** to store and retrieve relevant context based on user queries.
-- **AI Integration:** Connects to the **HuggingFace Inference API** (Qwen-2.5-7B-Instruct) to generate human-like answers.
-- **Interactive UI:** A clean, responsive web interface built with **Streamlit**.
-- **Dynamic Updates:** Includes a "Refresh Database" feature to update knowledge without restarting the application.
+![Streamlit chat interface](streamlit.png)
 
-## 🛠️ Tech Stack
-- **Language:** Python 3.x
-- **Frontend:** Streamlit
-- **Orchestration:** LangChain
-- **Database:** ChromaDB (Vector Store) with FastEmbed
-- **LLM:** HuggingFace API
+## Run the sample
 
-## 📂 Project Structure
-- `6_streamlit_app.py` - The main application file containing the UI and RAG logic.
-- `reset_database.py` - A utility script to clear and rebuild the vector database.
-- `data/facts.txt` - The source file containing the custom data (e.g., F1 history, Biryani facts).
-- `requirements.txt` - List of dependencies required to run the project.
+1. From the repository root, install dependencies with `python -m pip install -r requirements.txt`.
+2. Add `HUGGINGFACEHUB_API_TOKEN` to a local `.env` file. The token needs access to the configured inference model.
+3. Create a `data/` folder and copy the bundled [facts.txt](facts.txt) into it as `data/facts.txt`.
+4. Run `python reset_database.py` to build the local index, then run `streamlit run 6_streamlit_app.py`.
+5. Ask a question about a topic in the sample file and check the answer against the original text.
 
-## ⚙️ How to Run Locally
-
-1. **Install Dependencies**
-   ```bash
-   pip install -r requirements.txt
+The [indexer](reset_database.py) chunks the source and rebuilds `db/chroma_fastembed`. The [app](6_streamlit_app.py) reads that index at query time. The reset command replaces the generated index, so keep source documents separately.
